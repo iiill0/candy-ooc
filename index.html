@@ -64,50 +64,45 @@
 </main>
 
 <!-- ───────── 결과 화면 ───────── -->
-<main id="result-view" class="view" hidden>
+<main id="result-view" class="view wide" hidden>
   <div class="topbar">
     <button class="bubble ghost sm" type="button" id="btn-back"><span class="lbl">← 다시 입력</span></button>
     <button class="bubble ghost sm" type="button" id="btn-skip"><span class="lbl">건너뛰기</span></button>
   </div>
 
-  <section class="glass stage-card">
-    <button type="button" class="stage" id="stage" aria-label="사탕 포장 까기 연출. 누르면 건너뛰거나 다시 보기">
-      <canvas id="stage-canvas" width="600" height="600"></canvas>
-      <span class="stage-hint" id="stage-hint">톡 누르면 건너뛰기</span>
-    </button>
-    <p class="for" id="r-for"></p>
-    <h2 class="candy-name" id="r-name"></h2>
-    <div class="hex-row">
-      <span class="swatch" id="r-swatch"></span>
-      <span class="hex" id="r-hex"></span>
-      <span class="hex-name" id="r-hexname"></span>
-      <button class="bubble sm" type="button" id="btn-hex"><span class="lbl">색 복사</span><span class="badge" aria-hidden="true">1</span></button>
+  <article class="rcard" id="rcard" aria-label="사랑 사탕 결과 카드">
+    <div class="rc-left">
+      <p class="rc-brand">사랑을 사탕으로 만든다면 무슨맛?</p>
+      <button type="button" class="stage" id="stage" aria-label="사탕 포장 까기 연출. 누르면 건너뛰거나 다시 보기">
+        <canvas id="stage-canvas" width="600" height="600"></canvas>
+        <span class="stage-hint" id="stage-hint">톡 누르면 건너뛰기</span>
+      </button>
+      <div class="hex-row">
+        <span class="hex-chip"><span class="swatch" id="r-swatch"></span><span class="hex" id="r-hex"></span><span class="hex-name" id="r-hexname"></span></span>
+        <button class="bubble ghost sm" type="button" id="btn-hex"><span class="lbl">색 복사</span></button>
+      </div>
     </div>
-  </section>
-
-  <section class="glass">
-    <h3>맛 지수</h3>
-    <div id="r-gauges" class="gauges"></div>
-  </section>
-
-  <section class="glass">
-    <h3>카드를 눌러 뒤집어 보세요</h3>
-    <div class="cards" id="r-cards"></div>
-  </section>
-
-  <section class="glass" id="r-ing-wrap">
-    <h3>사랑 성분표</h3>
-    <div class="candy-bar" id="r-ingbar" aria-hidden="true"></div>
-    <div id="r-ing" class="gauges"></div>
-  </section>
-
-  <section class="glass">
-    <h3>사탕을 건네며</h3>
-    <div class="say">
+    <div class="say rc-say">
       <p class="say-who" id="r-who"></p>
       <p class="say-bubble" id="r-line"></p>
     </div>
-  </section>
+
+    <section class="rc-panel rc-mid">
+      <p class="for" id="r-for"></p>
+      <h2 class="candy-name" id="r-name"></h2>
+      <p class="taste" id="r-taste"></p>
+      <hr>
+      <div class="duo" id="r-gauges"></div>
+      <h3>사랑 성분표</h3>
+      <div class="candy-bar" id="r-ingbar" aria-hidden="true"></div>
+      <div class="ings" id="r-ing"></div>
+    </section>
+
+    <section class="rc-panel rc-right">
+      <h3>사탕 설명서 <small>눌러서 접고 펴기</small></h3>
+      <div class="cells" id="r-cards"></div>
+    </section>
+  </article>
 
   <section class="glass notice" id="r-missing" hidden>
     <h3>못 읽은 항목이 있어요</h3>

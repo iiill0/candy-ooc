@@ -299,8 +299,9 @@
 
     ctx.globalAlpha = a;
     // HEX 칩
-    ctx.font = '700 ' + (2.9 * u) + 'px ' + FONT;
-    var hexTxt = wrapText(ctx, c.base + (data.color && data.color.name ? '  ' + data.color.name : ''), LW - 14 * u, 1)[0];
+    var hexTxt = c.base + (data.color && data.color.name ? '  ' + data.color.name : '');
+    fitFont(ctx, hexTxt, '700', 2.9 * u, 1.9 * u, LW - 14 * u);
+    hexTxt = wrapText(ctx, hexTxt, LW - 14 * u, 1)[0];
     var chipW = ctx.measureText(hexTxt).width + 9.5 * u, chipX = lx - chipW / 2, chipY = H * 0.575;
     ctx.beginPath(); roundRectPath(ctx, chipX, chipY, chipW, 5.8 * u, 2.9 * u);
     ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = Math.max(1, 0.18 * u); ctx.stroke();
@@ -348,11 +349,14 @@
 
     var x0 = mx + pad, iw = mw - pad * 2, y = py + 7 * u;
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.font = '600 ' + (2.5 * u) + 'px ' + FONT;
-    ctx.fillText(wrapText(ctx, cName + ' → ' + uName + ' · 사랑 사탕', iw, 1)[0], x0, y);
+    var forTxt = cName + ' → ' + uName + ' · 사랑 사탕';
+    fitFont(ctx, forTxt, '600', 2.5 * u, 1.8 * u, iw);
+    ctx.fillText(wrapText(ctx, forTxt, iw, 1)[0], x0, y);
     y += 8 * u;
     var name = f.name || '이름 없는 사탕';
-    fitFont(ctx, name, '800', 6 * u, 3.8 * u, iw);
-    ctx.fillStyle = '#fff'; ctx.fillText(wrapText(ctx, name, iw, 1)[0], x0, y);
+    var nfs = fitFont(ctx, name, '800', 6 * u, 3.8 * u, iw);
+    ctx.fillStyle = '#fff';
+    wrapText(ctx, name, iw, 2).forEach(function (l, li) { if (li) y += nfs * 1.18; ctx.fillText(l, x0, y); });
     y += 5.6 * u;
     // 맛: 2줄에 다 들어갈 때까지 글자를 줄이고, 그래도 넘치면 3줄까지
     var tTxt = f.taste ? '“' + f.taste + '”' : '맛 · 기록 없음', tfs = 2.8 * u, tl;
@@ -404,18 +408,29 @@
         ctx.restore();
       }
       y += 6.6 * u;
-      var rowH = Math.min(5.4 * u, (py + ph - 3 * u - y) / ings.length);
-      var nameW = iw * 0.36, barX = x0 + nameW + 2 * u, barW = iw - nameW - 11 * u;
+      y += 0.4 * u;
+      // 이름이 길면 줄을 바꾸고, 전체가 넘치면 글자를 조금씩 줄임 (… 로 자르지 않음)
+      var ingAvail = py + ph - 2.6 * u - y, nameW = iw - 3.2 * u - 9 * u, gfs = 2.6 * u, glh, gLines;
+      for (;;) {
+        ctx.font = '700 ' + gfs + 'px ' + FONT; glh = gfs * 1.3;
+        gLines = ings.map(function (i) { return wrapText(ctx, i.name, nameW, 99); });
+        var tot = gLines.reduce(function (s2, l) { return s2 + l.length * glh + 2.8 * u; }, 0);
+        if (tot <= ingAvail || gfs <= 1.7 * u) break;
+        gfs -= 0.1 * u;
+      }
+      var ry = y;
       ings.forEach(function (i, idx) {
-        var col = i.hex || fb[idx], ry = y + idx * rowH;
-        ctx.beginPath(); ctx.arc(x0 + 1.1 * u, ry - 0.9 * u, 1.1 * u, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 ' + (2.6 * u) + 'px ' + FONT;
-        ctx.fillText(wrapText(ctx, i.name, nameW - 3.2 * u, 1)[0], x0 + 3.2 * u, ry);
-        ctx.beginPath(); roundRectPath(ctx, barX, ry - 1.7 * u, barW, 1.5 * u, 0.75 * u); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
-        if (i.pct) { ctx.beginPath(); roundRectPath(ctx, barX, ry - 1.7 * u, Math.max(1.5 * u, barW * i.pct / 100 * fillP), 1.5 * u, 0.75 * u); ctx.fillStyle = col; ctx.fill(); }
-        ctx.textAlign = 'right'; ctx.font = '800 ' + (2.7 * u) + 'px ' + FONT;
+        var col = i.hex || fb[idx], lines = gLines[idx];
+        ctx.beginPath(); ctx.arc(x0 + 1.1 * u, ry - gfs * 0.35, 1 * u, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 ' + gfs + 'px ' + FONT;
+        lines.forEach(function (l, li) { ctx.fillText(l, x0 + 3.2 * u, ry + li * glh); });
+        ctx.fillStyle = col; ctx.textAlign = 'right'; ctx.font = '800 ' + (gfs * 1.04) + 'px ' + FONT;
         ctx.fillText(i.pct != null ? Math.round(i.pct * fillP) + '%' : '–', x0 + iw, ry);
         ctx.textAlign = 'left';
+        var by2 = ry + (lines.length - 1) * glh + 0.9 * u, bW = iw - 3.2 * u;
+        ctx.beginPath(); roundRectPath(ctx, x0 + 3.2 * u, by2, bW, 1.1 * u, 0.55 * u); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
+        if (i.pct) { ctx.beginPath(); roundRectPath(ctx, x0 + 3.2 * u, by2, Math.max(1.1 * u, bW * i.pct / 100 * fillP), 1.1 * u, 0.55 * u); ctx.fillStyle = col; ctx.fill(); }
+        ry += lines.length * glh + 2.8 * u;
       });
     }
 

@@ -123,7 +123,7 @@
   function parseColor(v) {
     var hex = findHex(v);
     var name = '';
-    var paren = v.match(/[(]([^()]{1,30})[)]/);
+    var paren = v.match(/[(]([^()]{1,40})[)]/);
     if (paren) name = paren[1].trim();
     else name = v.replace(/#\s?[0-9a-fA-F]{3,6}/, '').replace(/^[\s,/|·:-]+|[\s,/|·:-]+$/g, '').trim();
     if (findHex(name)) name = '';
@@ -132,7 +132,7 @@
       if (!g) return null;
       return { hex: g, name: name || v, guessed: true };
     }
-    return { hex: hex, name: name.slice(0, 30), guessed: false };
+    return { hex: hex, name: name.slice(0, 40), guessed: false };
   }
 
   function parseIngredient(v) {
@@ -161,10 +161,10 @@
     name = cleanValue(name).replace(/[-–—:]+$/, '').trim();
     if (!name && pct === null) return null;
     return {
-      name: (name || '이름 없는 성분').slice(0, 24),
+      name: (name || '이름 없는 성분').slice(0, 60),
       pct: pct === null ? null : Math.max(0, Math.min(100, Math.round(pct))),
       hex: hex,
-      desc: desc.join(' · ').slice(0, 80),
+      desc: desc.join(' · ').slice(0, 120),
     };
   }
 

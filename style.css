@@ -196,3 +196,99 @@ input:focus,textarea:focus{border-color:#ffb3cf;background:rgba(255,255,255,.09)
 .peek[open]>summary::before{transform:rotate(90deg)}
 .peek>summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ═══════ 결과: 저장 이미지와 같은 한 장짜리 카드 ═══════ */
+.view.wide{max-width:1240px}
+.rcard{
+  position:relative;display:grid;gap:14px;padding:16px;margin:12px 0;border-radius:22px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(135deg,#0b1c28 0%,var(--bg1,#12333f) 50%,var(--bg2,#1e4a55) 100%);
+  border:1px solid rgba(255,255,255,.14);
+}
+.rcard::before{content:"";position:absolute;z-index:-1;width:90%;aspect-ratio:1;left:-25%;top:-12%;
+  background:radial-gradient(circle,var(--base,#ff9ec4) 0%,transparent 62%);opacity:.38;pointer-events:none}
+.rcard::after{content:"";position:absolute;z-index:-1;width:60%;aspect-ratio:1;right:-20%;bottom:-25%;
+  background:radial-gradient(circle,#ff7eb3 0%,transparent 62%);opacity:.18;pointer-events:none}
+.rc-left{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.rc-brand{margin:0;align-self:flex-start;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
+.rcard .stage{max-width:300px}
+.hex-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.hex-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.22);max-width:100%;min-width:0}
+.hex-chip .swatch{width:24px;height:24px;box-shadow:none}
+.hex-chip .hex-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rc-left .say{width:100%;margin-top:4px}
+.rc-left .say-bubble{max-width:100%;width:100%;font-size:15px;line-height:1.6}
+.say-who{font-weight:700}
+
+.rc-panel{position:relative;min-width:0;padding:18px 16px 16px;border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.rc-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--base,#ff9ec4),var(--stripe,#ffd1e3))}
+.rc-panel h3{margin:18px 0 10px;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rc-right h3{margin-top:0}
+.rc-panel h3 small{font-size:12px;font-weight:500;color:var(--soft)}
+.rc-mid .for{margin:0 0 4px;font-size:13px;color:var(--soft)}
+.rcard .candy-name{display:block;justify-content:normal;margin:0 0 8px!important;font-size:clamp(24px,6.4vw,32px)!important;line-height:1.2;letter-spacing:-.02em}
+.taste{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.95)}
+.rc-mid hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:14px 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.rcard .gauge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:6px}
+.rcard .g-dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.rcard .gauge.big .g-dot{display:none}
+.rcard .gauge.big .g-name{grid-column:1/3}
+.rcard .g-name{font-weight:700;font-size:14px;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(255,255,255,.88)}
+.rcard .g-val{font:800 18px/1 var(--font);min-width:0;text-align:right}
+.rcard .g-bar{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.rcard .g-fill{background:linear-gradient(90deg,rgba(255,255,255,.85),var(--c))}
+.rcard .gauge.ing{grid-template-columns:12px minmax(0,7.5em) minmax(0,1fr) 3.4em;row-gap:0}
+.rcard .gauge.ing .g-dot{grid-column:1;grid-row:1}
+.rcard .gauge.ing .g-name{grid-column:2;grid-row:1;font-size:14px;color:#fff}
+.rcard .gauge.ing .g-bar{grid-column:3;grid-row:1;height:7px}
+.rcard .gauge.ing .g-val{grid-column:4;grid-row:1;font-size:15px;color:var(--c)}
+.rcard .gauge.ing .g-fill{background:var(--c)}
+.rcard .candy-bar{height:12px;margin:0 0 12px;border:0}
+.ings{display:grid;gap:11px}
+
+/* 설명서 칸: 3D로 뒤집혀 펼쳐짐 */
+.cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;perspective:900px}
+.cells .card{min-height:0}
+.cells .card.full{grid-column:1/-1}
+.cells .face{min-height:74px;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);text-align:left}
+.cells .front{align-items:flex-start;justify-content:space-between;background:rgba(255,255,255,.04)}
+.cells .face b{display:block;font-size:12.5px;font-weight:800;color:var(--label,#ffc2d6);margin-bottom:3px}
+.cells .front .tap{font-size:11px;color:var(--soft)}
+.cells .back{color:#fff;font-size:14px;line-height:1.55}
+.cells .back.empty{color:rgba(255,255,255,.5)}
+
+@media (min-width:900px){
+  .rcard{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);padding:22px;gap:16px;align-items:stretch}
+  .rcard .stage{max-width:320px}
+  .rc-left{justify-content:flex-start}
+  .rc-left .say{margin-top:auto}
+}
+@media (max-width:360px){
+  .duo{grid-template-columns:1fr}
+  .cells{grid-template-columns:1fr}
+}
+@media (max-width:899px){
+  .rcard .stage{max-width:210px}
+  .rcard .stage-hint{bottom:0}
+  .rc-left{gap:8px}
+}
+/* 폰: 사탕 → 이름·성분 → 한마디 → 설명서 / 넓은 화면: 저장 이미지와 같은 3단 */
+.rc-left{grid-area:left}.rc-mid{grid-area:mid}.rc-say{grid-area:say;margin:0}.rc-right{grid-area:right}
+.rcard{grid-template-areas:"left" "mid" "say" "right"}
+.rc-say .say-bubble{width:100%;max-width:100%;font-size:15px;line-height:1.6}
+@media (min-width:900px){
+  .rcard{grid-template-areas:"left mid right" "say mid right";grid-template-rows:auto 1fr}
+  .rc-say{align-self:end}
+}
+
+/* 글자 안 자르기: 긴 이름은 줄을 바꿔서 다 보여줌 */
+.rcard .g-name{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
+.rcard .gauge.ing{grid-template-columns:12px minmax(0,1fr) auto;row-gap:6px;align-items:start}
+.rcard .gauge.ing .g-dot{grid-column:1;grid-row:1;margin-top:5px}
+.rcard .gauge.ing .g-name{grid-column:2;grid-row:1}
+.rcard .gauge.ing .g-val{grid-column:3;grid-row:1;padding-top:1px}
+.rcard .gauge.ing .g-bar{grid-column:2/-1;grid-row:2}
+.hex-chip{flex-wrap:wrap;border-radius:18px}
+.hex-chip .hex-name{white-space:normal;overflow:visible;text-overflow:clip}
