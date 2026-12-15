@@ -1,6 +1,19 @@
 (function () {
   'use strict';
+  var BUILD = '20261215d';
+  /* 파일 버전이 섞이면(일부만 새로 올렸거나 옛 캐시) 버튼이 조용히 멈추므로 화면에 알려 줌 */
+  function banner(msg) {
+    if (document.getElementById('ver-banner')) return;
+    var b = document.createElement('div');
+    b.id = 'ver-banner'; b.setAttribute('role', 'alert');
+    b.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99;padding:12px 14px;border-radius:14px;background:#fff3c4;color:#4a3500;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+    b.textContent = msg;
+    document.body.appendChild(b);
+  }
+  var STALE = '사이트 파일 버전이 서로 달라요. 파일 5개(index.html, style.css, parser.js, render.js, app.js)를 모두 새로 올린 뒤, 1~2분 기다렸다가 새로고침해 주세요.';
+  window.addEventListener('error', function (e) { banner(STALE + ' (오류: ' + (e.message || '알 수 없음') + ')'); });
   var P = window.CandyOOC, A = window.CandyArt;
+  if (!P || !A || P.BUILD !== BUILD || A.BUILD !== BUILD || document.documentElement.getAttribute('data-build') !== BUILD) { banner(STALE); }
   var $ = function (s) { return document.getElementById(s); };
   var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 

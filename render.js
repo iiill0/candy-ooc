@@ -605,6 +605,7 @@
   }
 
   root.CandyArt = {
+    BUILD: '20261215d',
     palette: palette, drawScene: drawScene, renderCard: renderCard, makeGIF: makeGIF, makePNG: makePNG,
     encodeGIF: encodeGIF, lighten: lighten, darken: darken, mix: mix, luminance: luminance, easeOutCubic: easeOutCubic,
   };

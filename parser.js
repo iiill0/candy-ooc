@@ -336,6 +336,7 @@
   }
 
   var api = {
+    BUILD: '20261215d',
     TEMPLATES: TEMPLATES, FIELDS: FIELDS, parse: parse, normalize: normalize,
     fillNames: fillNames, retryText: retryText, findHex: findHex, hasBatchim: hasBatchim,
     fieldLabel: function (k) {
